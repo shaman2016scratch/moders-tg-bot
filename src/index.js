@@ -130,12 +130,12 @@ bot.command('info', async (ctx) => {
     const userId = ctx.message.text.replace("/info ", "")
     const user = data.users[userId.toString()]
     if (user) {
-        ctx.reply(`<b>Информация о пользователе</b>
+        ctx.reply(`<b>Информация о пользователе ${user.firstName}</b>
 ID: ${user.id || 0}
 Username: ${user.username}
-Имя: ${user.firstName}
 В боте с ${formatDate(user.joined)}
 Репутация: ${user.reputation}
+ModersGameCoins: ${getUserObject(user).modersgamecoins}
         `, { parse_mode: "HTML" })
     } else {
         ctx.reply(`Пользователя не существует`)
