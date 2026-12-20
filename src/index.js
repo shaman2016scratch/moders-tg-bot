@@ -60,9 +60,13 @@ bot.command('start', async (ctx) => {
         if (!data.users[ctx.message.from.id.toString()].ref) {
             const refer = ctx.message.text.split(" ")[1].split("=")[1]
             if (Object.keys(data.referal_system).includes(refer)) {
-                data.users[ctx.message.from.id.toString()].ref = refer
-                data.referal_system[refer].activates.push({ author: ctx.message.from.id, at: new Date() })
-                await updateIndex(data)
+                if (refer.toString() !== ctx.message.from.id.toString()) {
+                    data.users[ctx.message.from.id.toString()].ref = refer
+                    data.referal_system[refer].activates.push({ author: ctx.message.from.id, at: new Date() })
+                    await updateIndex(data)
+                } else {
+                    ctx.reply("Читер!")
+                }
             } else {
                 ctx.reply("Рефералки нету")
             }
@@ -754,6 +758,7 @@ bot.command('time', async (ctx) => {
 Текущий таймкод: ${now.getTime()}
 Текстовый вариант текущего времени: ${now.toISOString()}
 Дней с 1970-ого: ${now.getTime() / 1000 / 60 / 60 / 24}
+Дней с 2000-ого: ${(now.getTime() - Date.UTC(2000)) / 1000 / 60 / 60 / 24}
         `, { parse_mode: "HTML" })
 })
 
